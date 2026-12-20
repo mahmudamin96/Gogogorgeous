@@ -1,0 +1,16 @@
+import LipstickFlight from "@/components/motion/LipstickFlight";
+import Hero from "@/components/sections/Hero";
+import Offers from "@/components/sections/Offers";
+import { Categories, JustDropped, Skincare, Videos } from "@/components/sections/Shopping";
+import { Brands, Collections, Faq, Founder, Stores, Testimonials } from "@/components/sections/Story";
+import TrueMatch from "@/components/sections/TrueMatch";
+
+export default function Home() {
+  return (
+    <>
+      <LipstickFlight><Hero /><Categories /></LipstickFlight>
+      <Offers /><JustDropped /><Videos /><TrueMatch /><Skincare />
+      <Brands /><Collections /><Founder /><Testimonials /><Faq /><Stores />
+    </>
+  );
+}
