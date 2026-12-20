@@ -1,7 +1,7 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import { btn, Rise, Words } from "@/components/ui/Motion";
+import { btn, ButtonLink, Rise, Words } from "@/components/ui/Motion";
 import ProductCard from "@/components/ui/ProductCard";
 import { pick, tones } from "@/lib/data";
 import { useStore } from "@/lib/store";
@@ -29,7 +29,8 @@ export default function TrueMatch() {
               ))}
             </div>
           </fieldset>
-          <div className="mt-8 min-h-[150px] sm:min-h-[104px]" aria-live="polite">
+          <div className="mt-7"><ButtonLink href="/mirror?product=tirtir-red-cushion" tone="dark">Try it in the virtual mirror</ButtonLink></div>
+          <div className="mt-6 min-h-[150px] sm:min-h-[104px]" aria-live="polite">
             <AnimatePresence mode="wait">
               <motion.div key={selected} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }}>
                 {shade ? (

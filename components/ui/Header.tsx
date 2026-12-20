@@ -8,8 +8,8 @@ import { useStore } from "@/lib/store";
 import Icon, { type IconName } from "./Icon";
 import { Magnetic } from "./Motion";
 
-const nav: [string, string][] = [["Brands", "/#brands"], ["Makeup", "/shop?cat=Makeup"], ["Skincare", "/shop?cat=Skincare"], ["Hair care", "/shop?cat=Hair+care"], ["Lips", "/shop?cat=Lips"], ["Blush", "/shop?cat=Blush"], ["Eyes", "/shop?cat=Eyes"], ["Offers", "/#offers"], ["Find your shade", "/#true-match"], ["Makeup bouquet & dala", "/#dala"], ["About us", "/#story"], ["Stores", "/#stores"]];
-const pill: [string, string][] = [["Shop", "/shop"], ["Offers", "/#offers"], ["Find your shade", "/#true-match"], ["Our story", "/#story"]];
+const nav: [string, string][] = [["Brands", "/#brands"], ["Makeup", "/shop?cat=Makeup"], ["Skincare", "/shop?cat=Skincare"], ["Hair care", "/shop?cat=Hair+care"], ["Lips", "/shop?cat=Lips"], ["Blush", "/shop?cat=Blush"], ["Eyes", "/shop?cat=Eyes"], ["Offers", "/#offers"], ["Virtual mirror", "/mirror"], ["Makeup bouquet & dala", "/#dala"], ["About us", "/#story"], ["Stores", "/#stores"]];
+const pill: [string, string][] = [["Shop", "/shop"], ["Offers", "/#offers"], ["Virtual mirror", "/mirror"], ["Our story", "/#story"]];
 
 function Bag({ compact }: { compact?: boolean }) {
   const { count } = useStore();
@@ -26,7 +26,7 @@ export default function Header() {
   const [stuck, setStuck] = useState(false); const [open, setOpen] = useState(false);
   useEffect(() => { const f = () => setStuck(scrollY > 320); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
   useEffect(() => setOpen(false), [path]);
-  const slim = path === "/checkout" || path === "/payment-failed";
+  const slim = path === "/checkout" || path === "/payment-failed" || path === "/mirror";
   const tabs: [string, string, IconName][] = [["Home", "/", "bag"], ["Shop", "/shop", "search"], ["Stores", "/#stores", "pin"], ["Bag", "/cart", "bag"]];
   return (
     <>

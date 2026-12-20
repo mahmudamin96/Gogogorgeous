@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { byId, type Product } from "./data";
+import { byId, firstShade, type Product } from "./data";
 
 export interface Line { id: string; qty: number; shade?: string }
 interface Store {
@@ -31,7 +31,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const notify = useCallback((m: string) => { setToast(m); clearTimeout(timer.current); timer.current = setTimeout(() => setToast(""), 2600); }, []);
   const add = useCallback((id: string, qty = 1, shade?: string) => {
     const product = byId(id); if (!product) return;
-    const s = shade ?? product.shades?.[4]?.name;
+    const s = shade ?? firstShade(product);
     setLines((l) => { const i = l.findIndex((x) => x.id === id && x.shade === s); return i < 0 ? [...l, { id, qty, shade: s }] : l.map((x, j) => (j === i ? { ...x, qty: x.qty + qty } : x)); });
     notify(`${product.brand} ${product.name.split(" ").slice(0, 3).join(" ")} is in your bag`);
   }, [notify]);

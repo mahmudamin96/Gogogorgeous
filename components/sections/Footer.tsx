@@ -10,7 +10,7 @@ import { useStore } from "@/lib/store";
 
 type Links = [string, string][];
 const quick: Links = [["Shop all", "/shop"], ["New arrivals", "/shop?sort=new"], ["Offers", "/#offers"], ["Makeup bouquet & dala", "/#dala"], ["About us", "/#story"]];
-const help: Links = [["Good to know", "/#faq"], ["Find your shade", "/#true-match"], ["Our stores", "/#stores"], ["Your bag", "/cart"]];
+const help: Links = [["Good to know", "/#faq"], ["Virtual mirror", "/mirror"], ["Find your shade", "/#true-match"], ["Our stores", "/#stores"], ["Your bag", "/cart"]];
 const social: Links = [["Facebook", "https://www.facebook.com/gogogorgeous.ggg"], ["Instagram", "https://www.instagram.com/go_go_gorgeous/"], ["YouTube", YOUTUBE]];
 
 function LinkList({ title, links }: { title: string; links: Links }) {
@@ -22,7 +22,7 @@ export default function Footer() {
   const root = useRef<HTMLElement>(null);
   const { notify } = useStore();
   const [mail, setMail] = useState("");
-  const hide = path === "/checkout" || path === "/payment-failed";
+  const hide = path === "/checkout" || path === "/payment-failed" || path === "/mirror";
 
   useEffect(() => {
     if (hide || prefersReduced()) return;

@@ -94,7 +94,7 @@ export default function BeautyChat() {
   const keys = (e: KeyboardEvent<HTMLTextAreaElement>) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void ask(draft); } };
   const last = turns.at(-1);
 
-  if (path === "/checkout") return null;
+  if (path === "/checkout" || path === "/mirror") return null;
   return (
     <>
       {ready && !chat && (

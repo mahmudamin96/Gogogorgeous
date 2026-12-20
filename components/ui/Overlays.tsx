@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { money, type Product } from "@/lib/data";
+import { firstShade, money, type Product } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import Icon from "./Icon";
 import { btn } from "./Motion";
@@ -11,7 +11,7 @@ import Shades from "./Shades";
 
 function Panel({ p, close }: { p: Product; close: () => void }) {
   const { add } = useStore();
-  const [shade, setShade] = useState(p.shades?.[4]?.name ?? "");
+  const [shade, setShade] = useState(firstShade(p) ?? "");
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null; ref.current?.querySelector<HTMLElement>("button")?.focus();

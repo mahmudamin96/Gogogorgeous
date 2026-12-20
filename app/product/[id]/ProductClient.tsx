@@ -7,7 +7,8 @@ import Icon, { type IconName } from "@/components/ui/Icon";
 import { btn, Heading, Rise } from "@/components/ui/Motion";
 import ProductCard from "@/components/ui/ProductCard";
 import Shades from "@/components/ui/Shades";
-import { money, type Product } from "@/lib/data";
+import { firstShade, money, type Product } from "@/lib/data";
+import { areaOf } from "@/lib/mirror/looks";
 import { useStore } from "@/lib/store";
 
 const promises: [IconName, string, string][] = [
@@ -22,7 +23,7 @@ const notes = [
 
 export default function ProductClient({ product: p, related }: { product: Product; related: Product[] }) {
   const { add, wish, toggleWish } = useStore();
-  const [shade, setShade] = useState(p.shades?.[4]?.name ?? "");
+  const [shade, setShade] = useState(firstShade(p) ?? "");
   const [qty, setQty] = useState(1);
   const [origin, setOrigin] = useState("50% 50%");
   const loved = wish.includes(p.id);
@@ -39,7 +40,7 @@ export default function ProductClient({ product: p, related }: { product: Produc
           <h1 className="mt-2 text-[38px] md:text-[48px]">{p.name}</h1>
           <p className="mt-4 text-2xl font-semibold tabular-nums">{money(p.price)}{p.was && <s className="ml-3 text-lg font-normal text-muted">{money(p.was)}</s>}</p>
           <p className="mt-5 max-w-[560px] text-lg leading-relaxed text-muted">{p.note}</p>
-          {p.shades && <div className="mt-8"><Shades shades={p.shades} value={shade} onChange={setShade} /><Link href="/#true-match" className="mt-4 inline-block font-semibold text-raspberry underline-offset-4 hover:underline">Find your match</Link></div>}
+          {p.shades && <div className="mt-8"><Shades shades={p.shades} value={shade} onChange={setShade} />{areaOf(p.id) && <Link href={`/mirror?product=${p.id}&shade=${encodeURIComponent(shade)}`} className={btn("outline", "mt-5")}>Try it on</Link>}</div>}
           <div className="mt-8 flex gap-3">
             <div className="flex items-center rounded-full border-[1.5px] border-line"><button type="button" aria-label="Fewer" onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid size-12 place-items-center"><Icon name="minus" size={18} /></button><span className="w-5 text-center font-semibold tabular-nums" aria-live="polite">{qty}</span><button type="button" aria-label="More" onClick={() => setQty((q) => Math.min(9, q + 1))} className="grid size-12 place-items-center"><Icon name="plus" size={18} /></button></div>
             <button type="button" className={btn("pink", "grow")} onClick={() => add(p.id, qty, shade || undefined)}>Add to bag</button>

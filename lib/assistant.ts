@@ -4,7 +4,7 @@ import { byId, faqs, money, products, stores, tirtirShades, type Product } from 
 export const WHATSAPP = "+880 1868 580387";
 export const LIMITS = { messages: 24, chars: 800 } as const;
 
-const line = (p: Product) => `${p.id} | ${p.brand} ${p.name} | ${p.cat} | ${money(p.price)}${p.was ? ` (was ${money(p.was)})` : ""}${p.deal ? " | in Offers" : ""}${p.isNew ? " | new" : ""} | ${p.note}`;
+const line = (p: Product) => `${p.id} | ${p.brand} ${p.name} | ${p.cat} | ${money(p.price)}${p.was ? ` (was ${money(p.was)})` : ""}${p.deal ? " | in Offers" : ""}${p.isNew ? " | new" : ""} | ${p.note}${p.shades ? ` Shades: ${p.shades.map((s) => s.name).join(", ")}.` : ""}`;
 
 /** Stable text, so the API can cache it between messages. */
 export const SYSTEM = `You are the AI beauty assistant on the website of Go Go Gorgeous, a Bangladeshi beauty retailer selling imported makeup, skincare, hair care and fragrance since 2014. You help shoppers choose products, build routines, find shades and gifts, and understand delivery and payment.

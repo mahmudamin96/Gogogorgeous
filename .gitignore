@@ -4,3 +4,6 @@ next-env.d.ts
 *.tsbuildinfo
 .env*
 !.env.example
+
+# Copied from node_modules by scripts/copy-mediapipe.mjs
+public/mediapipe/vision_*
