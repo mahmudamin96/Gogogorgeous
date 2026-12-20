@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, prefersReduced } from "@/lib/gsap";
 import { useStore } from "@/lib/store";
 
-/** Counter and logo reveal, then a staggered curtain. About two seconds, once per visit. */
+/** Counter and logo reveal, then a staggered curtain. Just under four seconds, once per visit. */
 export default function Splash() {
   const root = useRef<HTMLDivElement>(null);
   const num = useRef<HTMLSpanElement>(null);
@@ -17,12 +17,12 @@ export default function Splash() {
     const c = { v: 0 };
     const ctx = gsap.context(() => {
       gsap.timeline({ onComplete: () => setGone(true) })
-        .fromTo("[data-logo]", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.15, ease: "power3.inOut" }, 0)
-        .to(c, { v: 100, duration: 1.25, ease: "power2.inOut", onUpdate: () => { if (num.current) num.current.textContent = String(Math.round(c.v)); } }, 0)
-        .fromTo("[data-bar]", { scaleX: 0 }, { scaleX: 1, duration: 1.25, ease: "power2.inOut" }, 0)
-        .to("[data-fade]", { autoAlpha: 0, y: -16, duration: 0.3, ease: "power2.in" }, 1.3)
-        .call(() => setReady(true), undefined, 1.45)
-        .to("[data-curtain]", { yPercent: -101, duration: 0.75, ease: "power4.inOut", stagger: 0.06 }, 1.4);
+        .fromTo("[data-logo]", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.9, ease: "power3.inOut" }, 0)
+        .to(c, { v: 100, duration: 2.1, ease: "power2.inOut", onUpdate: () => { if (num.current) num.current.textContent = String(Math.round(c.v)); } }, 0)
+        .fromTo("[data-bar]", { scaleX: 0 }, { scaleX: 1, duration: 2.1, ease: "power2.inOut" }, 0)
+        .to("[data-fade]", { autoAlpha: 0, y: -16, duration: 0.4, ease: "power2.in" }, 2.25)
+        .call(() => setReady(true), undefined, 2.5)
+        .to("[data-curtain]", { yPercent: -101, duration: 1, ease: "power4.inOut", stagger: 0.08 }, 2.45);
     }, root);
     return () => ctx.revert();
   }, [setReady]);
