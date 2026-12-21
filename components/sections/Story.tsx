@@ -19,7 +19,7 @@ export function Brands() {
             {[0, 1, 2, 3].map((k) => (
               <ul key={k} aria-hidden={k > 0 || undefined} className="flex gap-3 pr-3">
                 {r.map((b) => (
-                  <li key={b}><Link tabIndex={k ? -1 : undefined} href={`/shop?q=${encodeURIComponent(b.replace(" Beauty", ""))}`} className="display block whitespace-nowrap rounded-full bg-white px-7 py-4 text-xl text-burgundy transition-colors duration-300 hover:bg-burgundy hover:text-white md:text-2xl">{b}</Link></li>
+                  <li key={b}><Link tabIndex={k ? -1 : undefined} href={`/shop?q=${encodeURIComponent(b.replace(" Beauty", ""))}`} className="glass display block whitespace-nowrap rounded-full px-7 py-4 text-xl text-burgundy transition-colors duration-300 hover:bg-none hover:bg-burgundy hover:text-white md:text-2xl">{b}</Link></li>
                 ))}
               </ul>
             ))}
@@ -46,7 +46,7 @@ export function Collections() {
                 <h3 className="text-[34px] leading-[1.08] text-burgundy md:text-[38px]">Makeup bouquet & wedding dala</h3>
                 <p className="mt-4">Choose her favourite products and we arrange them to suit your budget.</p>
               </div>
-              <a href={`mailto:${EMAIL}?subject=Wedding%20dala`} className="inline-flex min-h-12 items-center rounded-full bg-burgundy px-7 text-[15px] font-semibold text-white transition-colors hover:bg-deep">Build a dala</a>
+              <a href={`mailto:${EMAIL}?subject=Wedding%20dala`} className="liquid inline-flex min-h-12 items-center rounded-full bg-burgundy px-7 text-[15px] font-semibold text-white transition-colors hover:bg-deep">Build a dala</a>
             </div>
             <div className="relative min-h-[320px] overflow-hidden">
               <Image src="/img/b1.webp" alt="A bouquet of makeup wrapped in burgundy paper" fill sizes="(max-width: 1024px) 200vw, 900px" className="origin-top scale-[1.28] object-cover transition-transform duration-1000 group-hover:scale-[1.34]" style={{ objectPosition: "86% 0%" }} />
@@ -148,7 +148,7 @@ export function Faq() {
               <h3>
                 <button type="button" aria-expanded={on} aria-controls={`faq-${i}`} onClick={() => setOpen(on ? -1 : i)} className="flex w-full items-center justify-between gap-6 py-6 text-left text-xl transition-colors hover:text-raspberry md:text-2xl">
                   {f.q}
-                  <motion.span initial={false} animate={{ rotate: on ? 45 : 0 }} className={`grid size-11 shrink-0 place-items-center rounded-full transition-colors ${on ? "bg-burgundy text-white" : "bg-pink text-burgundy"}`}><Icon name="plus" size={20} /></motion.span>
+                  <motion.span initial={false} animate={{ rotate: on ? 45 : 0 }} className={`grid size-11 shrink-0 place-items-center liquid rounded-full transition-colors ${on ? "bg-burgundy text-white" : "bg-pink text-burgundy"}`}><Icon name="plus" size={20} /></motion.span>
                 </button>
               </h3>
               <div id={`faq-${i}`}>

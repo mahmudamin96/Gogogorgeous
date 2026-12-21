@@ -14,7 +14,7 @@ import { useStore } from "@/lib/store";
 const promises: [IconName, string, string][] = [
   ["shield", "100% authentic", "Imported and genuine, every time."],
   ["pin", "Four stores", "Banani, Dhanmondi, Uttara and Chittagong."],
-  ["chat", "Not sure it’s right for you?", "Ask our beauty experts on live chat or in store."],
+  ["chat", "Not sure it’s right for you?", "Ask our beauty experts on WhatsApp or in store."],
 ];
 const notes = [
   ["Delivery", "৳ 80 in Dhaka and Chittagong cities, ৳ 130 elsewhere. By Pathao in 5 to 10 days."],

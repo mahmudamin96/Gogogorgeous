@@ -1,7 +1,7 @@
 import "server-only";
-import { byId, faqs, money, products, stores, tirtirShades, type Product } from "./data";
+import { byId, faqs, money, products, stores, tirtirShades, WHATSAPP, type Product } from "./data";
 
-export const WHATSAPP = "+880 1868 580387";
+
 export const LIMITS = { messages: 24, chars: 800 } as const;
 
 const line = (p: Product) => `${p.id} | ${p.brand} ${p.name} | ${p.cat} | ${money(p.price)}${p.was ? ` (was ${money(p.was)})` : ""}${p.deal ? " | in Offers" : ""}${p.isNew ? " | new" : ""} | ${p.note}${p.shades ? ` Shades: ${p.shades.map((s) => s.name).join(", ")}.` : ""}`;

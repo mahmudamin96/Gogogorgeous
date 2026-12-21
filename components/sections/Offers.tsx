@@ -6,14 +6,14 @@ import Icon from "@/components/ui/Icon";
 import { ButtonLink, Words } from "@/components/ui/Motion";
 
 const cover = (src: string, position: string) => (
-  <Image src={src} alt="" fill draggable={false} sizes="(max-width: 768px) 85vw, 600px" className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105" style={{ objectPosition: position }} />
+  <Image src={src} alt="" fill draggable={false} sizes="(max-width: 768px) 80vw, (max-width: 1024px) 42vw, 420px" className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105" style={{ objectPosition: position }} />
 );
 
 const paletteArt = (
   <>
     <div className="absolute left-[5%] top-1/2 grid aspect-square w-[41%] -translate-y-1/2 place-content-center rounded-full bg-burgundy text-center text-white transition-transform duration-700 group-hover:-rotate-6 group-hover:scale-105">
       <span className="text-sm font-semibold md:text-lg">Get</span>
-      <span className="display text-[44px] leading-none md:text-[78px]">15%</span>
+      <span className="display text-[44px] leading-none md:text-[64px]">15%</span>
       <span className="text-sm font-semibold md:text-lg">off</span>
     </div>
     <div className="absolute inset-y-[6%] right-[5%] w-[43%] overflow-hidden rounded-3xl bg-white transition-transform duration-700 group-hover:rotate-2">
@@ -27,7 +27,7 @@ const launchArt = (
       <Image src="/img/model.webp" alt="" fill draggable={false} sizes="900px" className="origin-[0%_38%] scale-[1.62] object-cover object-left transition-transform duration-1000 group-hover:scale-[1.68]" />
     </div>
     <div className="absolute inset-y-0 right-0 w-1/2 bg-petal">
-      <Image src="/img/p15.webp" alt="" fill draggable={false} sizes="300px" className="object-contain p-4 mix-blend-multiply transition-transform duration-700 group-hover:-rotate-3 group-hover:scale-110" />
+      <Image src="/img/p15.webp" alt="" fill draggable={false} sizes="300px" className="scale-125 object-contain p-4 mix-blend-multiply transition-transform duration-700 group-hover:-rotate-3 group-hover:scale-110" />
     </div>
     <span className="absolute right-5 top-5 rounded-full bg-burgundy px-4 py-1.5 text-sm font-semibold text-white">New</span>
   </>
@@ -66,7 +66,7 @@ export default function Offers() {
     const el = e.target as HTMLElement, li = el.closest("li");
     if (li && el.matches(":focus-visible")) animate(x, Math.max(-max, -(li as HTMLElement).offsetLeft + (row.current?.offsetLeft ?? 0)), { duration: 0.4 });
   };
-  const arrow = "grid size-12 place-items-center rounded-full bg-burgundy text-white transition hover:scale-105 active:scale-90 disabled:bg-petal disabled:text-burgundy/50";
+  const arrow = "liquid grid size-12 place-items-center rounded-full bg-burgundy text-white transition hover:scale-105 active:scale-90 disabled:bg-petal disabled:text-burgundy/50";
 
   return (
     <section id="offers" className="wrap overflow-hidden py-12 md:py-16">
@@ -77,13 +77,13 @@ export default function Offers() {
           <button type="button" aria-label="Next offer" onClick={() => step(1)} disabled={max > 0 && at < -max + 4} className={arrow}><Icon name="arrow" /></button>
         </div>
       </div>
-      <div ref={box} data-cursor="Drag">
+      <div ref={box} data-cursor="Drag" className="@container">
         <motion.ul ref={row} style={{ x }} drag="x" dragConstraints={{ left: -max, right: 0 }} dragElastic={0.08} onFocusCapture={follow} className="flex w-max cursor-grab touch-pan-y gap-5 active:cursor-grabbing">
           {offers.map((o) => (
-            <li key={o.title} className={`group flex w-[min(84vw,600px)] flex-col overflow-hidden rounded-[32px] ${o.dark ? "bg-burgundy text-white" : "bg-pink"}`}>
+            <li key={o.title} className={`group flex w-[calc((100cqw-20px)*0.75)] md:w-[calc((100cqw-40px)*3/7)] lg:w-[calc((100cqw-60px)*0.3)] flex-col overflow-hidden rounded-[32px] ${o.dark ? "bg-burgundy text-white" : "bg-pink"}`}>
               <div className={`relative aspect-[3/2] overflow-hidden ${o.dark ? "" : "bg-blush"}`}>{o.art}</div>
-              <div className="flex grow flex-col items-start p-6 md:px-8 md:py-7">
-                <h3 className={`text-xl md:text-2xl ${o.dark ? "" : "text-burgundy"}`}>{o.title}</h3>
+              <div className="flex grow flex-col items-start p-6 md:p-7">
+                <h3 className={`text-xl lg:text-[22px] lg:leading-snug ${o.dark ? "" : "text-burgundy"}`}>{o.title}</h3>
                 <p className={`mb-6 mt-2 ${o.dark ? "text-blush" : ""}`}>{o.body}</p>
                 <div className="mt-auto"><ButtonLink href={o.href} tone={o.dark ? "pink" : "dark"}>{o.cta}</ButtonLink></div>
               </div>

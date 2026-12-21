@@ -9,8 +9,9 @@ export default function Home() {
   return (
     <>
       <LipstickFlight><Hero /><Categories /></LipstickFlight>
+      <Brands />
       <Offers /><JustDropped /><Videos /><TrueMatch /><Skincare />
-      <Brands /><Collections /><Founder /><Testimonials /><Faq /><Stores />
+      <Collections /><Founder /><Testimonials /><Faq /><Stores />
     </>
   );
 }

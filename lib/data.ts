@@ -49,9 +49,12 @@ export const categories = [
   { name: "Skincare", img: p("14"), to: "Skincare" }, { name: "Cleanser", img: p("05"), to: "Skincare" }, { name: "Sunscreen", img: p("07"), to: "Sunscreen" }, { name: "Toner", img: p("04"), to: "Skincare" },
 ];
 export const brands = ["Dior", "Huda Beauty", "NYX", "Charlotte Tilbury", "NARS", "Sephora", "Fenty Beauty", "Rare Beauty", "MAC", "YSL Beauty", "L’Oréal Paris", "ColourPop", "Hourglass", "Anastasia Beverly Hills", "e.l.f.", "Medicube", "CeraVe", "Maybelline"];
-export const videos = [
-  { title: "Matte lips that stay soft", img: "/img/v-lips.webp", id: "prada-matte-lipstick" }, { title: "Two sweeps for a warm glow", img: "/img/v-blush.webp", id: "dior-nude-bronzer" },
-  { title: "How much serum you need", img: "/img/v-skincare.webp", id: "ordinary-niacinamide" }, { title: "Glossy ends in a minute", img: "/img/v-hair.webp", id: "kerastase-glaze" },
+/** href: the video on YouTube; without one the card opens the channel. pos: which part of the cover to keep in view. */
+export const videos: { title: string; img: string; id: string; href?: string; pos?: string }[] = [
+  { title: "Save the date — 21.11.26", img: "/img/v-sunehra.webp", id: "prada-matte-lipstick", href: "https://www.youtube.com/shorts/MB9QGy6Zsio", pos: "50% 8%" },
+  { title: "Glam talk at Go Go Gorgeous", img: "/img/v-store-glam.webp", id: "tirtir-red-cushion", pos: "50% 30%" },
+  { title: "Get ready with me: drugstore", img: "/img/v-grwm-drugstore.webp", id: "elf-satin-foundation", pos: "50% 0%" },
+  { title: "A soft pink festive look", img: "/img/v-pink-look.webp", id: "dior-blush-stick", pos: "50% 20%" },
 ];
 export const tones: { hex: string; shade: string | null }[] = [
   { hex: "#F6DEC9", shade: "17W French Vanilla" }, { hex: "#EFCDB0", shade: "21W Natural Ivory" }, { hex: "#E5B994", shade: "22W Sheer Beige" }, { hex: "#D9A57C", shade: "24W Soft Beige" }, { hex: "#C98F65", shade: "29N Natural Beige" },
@@ -68,7 +71,9 @@ export const faqs = [
   { q: "How much is delivery?", a: "৳ 80 in Dhaka and Chittagong cities, and ৳ 130 everywhere else in Bangladesh. We deliver with Pathao in 5 to 10 days." },
   { q: "How can I pay?", a: "By Visa, Mastercard, American Express, bKash or internet banking, through SSLCommerz." },
   { q: "What if something arrives damaged or wrong?", a: "Open your parcel while the delivery person is with you. If an item is damaged, defective or wrong, hand it back and message us before they leave." },
-  { q: "Can someone help me choose?", a: "Yes. Ask our beauty experts on live chat, or visit any of our four stores for a consultation." },
+  { q: "Can someone help me choose?", a: "Yes. Message our beauty experts on WhatsApp, or visit any of our four stores for a consultation." },
 ];
+/** From the WhatsApp chat on gogogorgeous.com.bd (the Banani line). */
+export const WHATSAPP = "+880 1716 400425";
 export const EMAIL = "info@gogogorgeous.com.bd";
 export const YOUTUBE = "https://www.youtube.com/@gogogorgeous-ggg";

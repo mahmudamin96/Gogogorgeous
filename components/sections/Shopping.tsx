@@ -69,18 +69,18 @@ export function Videos() {
           return (
             <li key={v.title} className="w-[62vw] shrink-0 snap-center md:w-auto">
               <Rise delay={i * 0.07}>
-                <a href={YOUTUBE} target="_blank" rel="noreferrer" data-cursor="Watch" className="group relative block aspect-[5/7] overflow-hidden rounded-[20px] bg-blush" aria-label={`${v.title}. Opens YouTube`}>
-                  <Image src={v.img} alt="" fill sizes="(max-width: 768px) 62vw, 322px" className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.07]" />
+                <a href={v.href ?? YOUTUBE} target="_blank" rel="noreferrer" data-cursor="Watch" className="group relative block aspect-[5/7] overflow-hidden rounded-[20px] bg-blush" aria-label={`${v.title}. Opens YouTube`}>
+                  <Image src={v.img} alt="" fill sizes="(max-width: 768px) 62vw, 322px" style={{ objectPosition: v.pos ?? "50% 42%" }} className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.07]" />
                   <span className="absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/10 to-transparent" />
-                  <span className="absolute left-1/2 top-[46%] grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-burgundy transition-transform duration-500 group-hover:scale-110"><Icon name="play" size={26} /></span>
-                  <span className="display absolute inset-x-5 bottom-5 text-xl text-white md:text-2xl">{v.title}</span>
+                  <span className={`glass absolute grid place-items-center rounded-full text-burgundy transition-transform duration-500 group-hover:scale-110 bottom-4 right-4 size-12`}><Icon name="play" size={20} /></span>
+                  <span className="display absolute bottom-5 left-5 right-[76px] text-xl text-white md:text-2xl">{v.title}</span>
                 </a>
                 <div className="mt-3.5 flex items-center gap-3">
                   <button type="button" onClick={() => setQuick(p)} className="flex min-w-0 grow items-center gap-3 text-left">
                     <span className="relative size-[60px] shrink-0 overflow-hidden rounded-[14px] bg-petal"><Image src={p.img} alt="" fill sizes="60px" className="object-contain p-1 mix-blend-multiply" /></span>
                     <span className="min-w-0"><span className="block truncate text-[13px] font-semibold">{p.brand} {p.name}</span><span className="text-sm text-muted">{money(p.price)}</span></span>
                   </button>
-                  <button type="button" onClick={() => add(p.id)} aria-label={`Add ${p.name} to bag`} className="grid size-11 shrink-0 place-items-center rounded-full bg-pink text-burgundy transition hover:bg-burgundy hover:text-white active:scale-90"><Icon name="plus" size={20} /></button>
+                  <button type="button" onClick={() => add(p.id)} aria-label={`Add ${p.name} to bag`} className="liquid grid size-11 shrink-0 place-items-center rounded-full bg-pink text-burgundy transition hover:bg-burgundy hover:text-white active:scale-90"><Icon name="plus" size={20} /></button>
                 </div>
               </Rise>
             </li>

@@ -30,7 +30,7 @@ export function Magnetic({ children, className, strength = 0.28 }: { children: R
 }
 
 type Tone = "pink" | "dark" | "outline";
-const tones: Record<Tone, string> = { pink: "bg-pink text-burgundy hover:bg-[#f59fc3]", dark: "bg-burgundy text-white hover:bg-deep", outline: "border-[1.5px] border-burgundy text-burgundy hover:bg-burgundy hover:text-white" };
+const tones: Record<Tone, string> = { pink: "liquid bg-pink text-burgundy hover:bg-[#f59fc3]", dark: "liquid bg-burgundy text-white hover:bg-deep", outline: "glass border border-burgundy/35 text-burgundy hover:bg-none hover:bg-burgundy hover:text-white" };
 export const btn = (tone: Tone = "pink", extra = "") => `inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-[15px] font-semibold transition-colors duration-300 active:scale-[0.97] ${tones[tone]} ${extra}`;
 export function ButtonLink({ href, tone = "pink", children, className }: { href: string; tone?: Tone; children: ReactNode; className?: string }) {
   return <Magnetic><Link href={href} className={btn(tone, className)}>{children}</Link></Magnetic>;

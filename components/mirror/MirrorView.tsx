@@ -16,7 +16,7 @@ export default function MirrorView({ canvas, source, live, status, notice, scann
   const set = (x: number) => onSplit(Math.max(0.04, Math.min(0.96, x)));
   const drag = (e: PointerEvent) => { const r = frame.current?.getBoundingClientRect(); if (r && dragging.current) set((e.clientX - r.left) / r.width); };
   const keys = (e: KeyboardEvent) => { if (split === null) return; const d = { ArrowLeft: -0.04, ArrowRight: 0.04, Home: -1, End: 1 }[e.key]; if (d) { e.preventDefault(); set(split + d); } };
-  const chip = (on: boolean) => `flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors ${on ? "bg-burgundy text-white" : "text-burgundy hover:bg-white/70"}`;
+  const chip = (on: boolean) => `flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors ${on ? "bg-none bg-burgundy text-white" : "text-burgundy hover:bg-white/70"}`;
   const message = words[status];
 
   return (
@@ -46,7 +46,7 @@ export default function MirrorView({ canvas, source, live, status, notice, scann
         {notice && <p className="glass pointer-events-auto flex max-w-md items-center gap-3 rounded-[20px] py-2 pl-5 pr-2 text-sm font-semibold text-burgundy">{notice}<button type="button" aria-label="Dismiss" onClick={() => onNotice("")} className="grid size-10 shrink-0 place-items-center rounded-full bg-white"><Icon name="close" size={18} /></button></p>}
       </div>
 
-      <div className={`absolute inset-x-3 bottom-10 max-lg:[@media(max-height:740px)]:bottom-8 max-lg:[@media(max-height:740px)]:gap-1.5 flex flex-col items-center gap-2.5 transition-opacity duration-300 lg:inset-x-5 lg:bottom-5 ${small ? "max-lg:invisible max-lg:opacity-0" : ""}`}>
+      <div className={`absolute inset-x-3 bottom-10 max-lg:pr-14 max-lg:[@media(max-height:740px)]:bottom-8 max-lg:[@media(max-height:740px)]:gap-1.5 flex flex-col items-center gap-2.5 transition-opacity duration-300 lg:inset-x-5 lg:bottom-5 ${small ? "max-lg:invisible max-lg:opacity-0" : ""}`}>
         <div className="glass flex gap-1.5 rounded-full p-1.5" role="group" aria-label="Demo faces">
           {demos.map((d, i) => { const on = source.kind === "demo" && source.index === i; return (
             <button key={d.name} type="button" aria-pressed={on} aria-label={`${d.name} skin demo face`} title={d.name} onClick={() => onSource({ kind: "demo", index: i })} className={`relative size-11 max-lg:[@media(max-height:740px)]:size-9 overflow-hidden rounded-full transition-all duration-300 md:size-14 ${on ? "shadow-[0_0_0_3px_#5c1233]" : "opacity-90 hover:opacity-100"}`}><Image src={d.img} alt="" fill sizes="56px" className="scale-[1.35] object-cover object-[50%_42%]" /></button>); })}

@@ -43,7 +43,7 @@ export default function ShopClient() {
       <div className="noscroll -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Category">
         {tabs.map((t) => (
           <button key={t} type="button" aria-pressed={t === tab} onClick={() => set("cat", t === "All" ? "" : t)} className={`relative shrink-0 rounded-full px-5 py-2.5 text-[15px] font-semibold transition-colors ${t === tab ? "text-burgundy" : "bg-petal hover:bg-blush"}`}>
-            {t === tab && <motion.span layoutId="tab" className="absolute inset-0 rounded-full bg-pink" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}<span className="relative">{t}</span>
+            {t === tab && <motion.span layoutId="tab" className="liquid absolute inset-0 rounded-full bg-pink" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}<span className="relative">{t}</span>
           </button>
         ))}
       </div>
@@ -57,7 +57,7 @@ export default function ShopClient() {
         </details>
         <div>
           <div className="mb-6 flex items-center justify-between gap-4"><p className="text-muted" aria-live="polite">{list.length} {list.length === 1 ? "product" : "products"}</p>
-            <label className="flex items-center gap-2 rounded-full border-[1.5px] border-line px-4 py-2.5 text-[15px] font-semibold"><span className="sr-only">Sort by</span><select value={sort} onChange={(e) => set("sort", e.target.value === "featured" ? "" : e.target.value)} className="bg-transparent outline-none"><option value="featured">Featured</option><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label></div>
+            <label className="glass flex items-center gap-2 rounded-full border border-burgundy/15 px-4 py-2.5 text-[15px] font-semibold"><span className="sr-only">Sort by</span><select value={sort} onChange={(e) => set("sort", e.target.value === "featured" ? "" : e.target.value)} className="bg-transparent outline-none"><option value="featured">Featured</option><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label></div>
           {list.length ? (
             <motion.div layout className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-6"><AnimatePresence mode="popLayout">{list.map((p) => <motion.div key={p.id} layout initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.35 }}><ProductCard product={p} /></motion.div>)}</AnimatePresence></motion.div>
           ) : (

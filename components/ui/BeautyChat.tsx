@@ -11,7 +11,7 @@ import Icon from "./Icon";
 
 interface Turn { role: "user" | "assistant"; content: string; error?: boolean }
 const KEY = "ggg-chat";
-const PERSON = "https://wa.me/8801868580387";
+const PERSON = "https://wa.me/8801716400425";
 const starters = ["Help me find my foundation shade", "A gift under ৳\u20092,500", "A simple skincare routine", "What’s on offer?"];
 
 /** Splits a reply into text and product cards. A half-streamed [[id stays hidden until it closes. */
@@ -98,19 +98,19 @@ export default function BeautyChat() {
   return (
     <>
       {ready && !chat && (
-        <motion.button ref={opener} type="button" onClick={() => setChat(true)} aria-haspopup="dialog" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.5 }} className="fixed bottom-[104px] right-4 z-40 flex items-center gap-2.5 rounded-full bg-burgundy p-4 text-[15px] font-semibold text-white shadow-[0_14px_34px_-10px_rgb(63_11_35/0.6)] transition-colors hover:bg-deep md:bottom-7 md:right-7 md:pl-5 md:pr-6">
+        <motion.button ref={opener} type="button" onClick={() => setChat(true)} aria-haspopup="dialog" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.5 }} className="fixed bottom-[104px] right-4 z-40 flex items-center gap-2.5 glass-dark rounded-full p-4 text-[15px] font-semibold text-white transition-transform hover:scale-[1.03] md:bottom-7 md:right-7 md:pl-5 md:pr-6">
           <span className="text-pink"><Spark /></span><span className="max-md:sr-only">Ask AI beauty chat</span>
         </motion.button>
       )}
       <AnimatePresence>
         {chat && (
           <motion.section role="dialog" aria-label="AI beauty chat" data-lenis-prevent onKeyDown={(e) => { if (e.key === "Escape") close(); }} initial={{ opacity: 0, y: 40, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.98 }} transition={{ type: "spring", stiffness: 320, damping: 30 }}
-            className="fixed inset-x-0 bottom-0 z-[65] flex h-[min(88dvh,760px)] origin-bottom-right flex-col overflow-hidden rounded-t-[32px] bg-petal shadow-[0_30px_80px_-20px_rgb(63_11_35/0.55)] md:inset-x-auto md:bottom-7 md:right-7 md:h-[min(680px,calc(100dvh-56px))] md:w-[420px] md:rounded-[32px]">
-            <header className="flex items-center gap-3 bg-pink px-5 py-4 text-burgundy">
+            className="fixed inset-x-0 bottom-0 z-[65] flex h-[min(88dvh,760px)] origin-bottom-right flex-col overflow-hidden glass rounded-t-[32px] md:inset-x-auto md:bottom-7 md:right-7 md:h-[min(680px,calc(100dvh-56px))] md:w-[420px] md:rounded-[32px]">
+            <header className="glass-pink flex items-center gap-3 px-5 py-4 text-burgundy">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-burgundy text-pink"><Spark size={22} /></span>
               <div className="min-w-0 grow"><h2 className="text-lg leading-tight">AI beauty chat</h2><p className="text-[13px] leading-snug text-ink">{preview ? "Preview mode, AI not connected" : "Shades, routines, gifts and more"}</p></div>
               {turns.length > 0 && !busy && <button type="button" onClick={() => { setTurns([]); field.current?.focus(); }} className="shrink-0 whitespace-nowrap rounded-full px-1 py-2.5 text-[13px] font-semibold underline underline-offset-4">Start over</button>}
-              <button type="button" onClick={close} aria-label="Close chat" className="grid size-11 shrink-0 place-items-center rounded-full bg-white"><Icon name="close" /></button>
+              <button type="button" onClick={close} aria-label="Close chat" className="glass grid size-11 shrink-0 place-items-center rounded-full"><Icon name="close" /></button>
             </header>
 
             <div ref={log} role="log" aria-live="polite" aria-busy={busy} className="grow space-y-4 overflow-y-auto overscroll-contain px-4 py-5">
@@ -129,7 +129,7 @@ export default function BeautyChat() {
               {last?.error && !busy && <button type="button" className="text-sm font-semibold text-raspberry underline underline-offset-4" onClick={() => { const q = turns.at(-2)?.content; if (q) { setTurns(turns.slice(0, -2)); setDraft(q); field.current?.focus(); } }}>Edit and try again</button>}
             </div>
 
-            <form onSubmit={submit} className="bg-white px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-3.5">
+            <form onSubmit={submit} className="bg-white/60 px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-3.5">
               <div className="flex items-end gap-2 rounded-[26px] bg-petal p-1.5 pl-4 focus-within:ring-2 focus-within:ring-raspberry">
                 <textarea ref={field} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={keys} rows={1} maxLength={800} aria-label="Your message" placeholder="Ask about a shade, product or gift" className="max-h-28 min-h-11 grow resize-none bg-transparent py-2.5 outline-none [field-sizing:content] placeholder:text-muted focus-visible:outline-none" />
                 {busy

@@ -7,7 +7,7 @@ import SmoothScroll from "@/components/ui/SmoothScroll";
 import Splash from "@/components/ui/Splash";
 import Cursor from "@/components/ui/Cursor";
 import Overlays from "@/components/ui/Overlays";
-import BeautyChat from "@/components/ui/BeautyChat";
+import WhatsAppChat from "@/components/ui/WhatsAppChat";
 import Header from "@/components/ui/Header";
 import Footer from "@/components/sections/Footer";
 
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Header />
           <main id="main">{children}</main>
           <Footer />
-          <BeautyChat />
+          <WhatsAppChat />
           <Overlays />
         </StoreProvider>
       </body>
