@@ -5,11 +5,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { btn } from "@/components/ui/Motion";
 import ProductCard from "@/components/ui/ProductCard";
 import { money, products, type Product } from "@/lib/data";
+import { fold } from "@/lib/search";
 
 const tabs = ["All", "Offers", "Makeup", "Lips", "Face", "Blush", "Bronzer", "Eyes", "Highlight", "Skincare", "Sunscreen", "Hair care"];
 const notMakeup = ["Skincare", "Sunscreen", "Hair care"];
 const inTab = (p: Product, tab: string) => tab === "All" || (tab === "Offers" ? Boolean(p.deal) : tab === "Makeup" ? !notMakeup.includes(p.cat) : tab === "Skincare" ? p.cat === "Skincare" || p.cat === "Sunscreen" : p.cat === tab);
-const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f’'.]/g, "");
 
 export default function ShopClient() {
   const params = useSearchParams();

@@ -2,11 +2,12 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
 import Icon, { type IconName } from "./Icon";
 import { Magnetic } from "./Motion";
+import SearchBox from "./SearchBox";
 import { WhatsAppLogo } from "./WhatsAppChat";
 
 const nav: [string, string][] = [["Brands", "/#brands"], ["Makeup", "/shop?cat=Makeup"], ["Skincare", "/shop?cat=Skincare"], ["Hair care", "/shop?cat=Hair+care"], ["Lips", "/shop?cat=Lips"], ["Blush", "/shop?cat=Blush"], ["Eyes", "/shop?cat=Eyes"], ["Offers", "/#offers"], ["Virtual mirror", "/mirror"], ["Makeup bouquet & dala", "/#dala"], ["About us", "/#story"], ["Stores", "/#stores"]];
@@ -16,12 +17,6 @@ function Bag({ compact }: { compact?: boolean }) {
   const { count } = useStore();
   return <Link href="/cart" aria-label={`Bag, ${count} ${count === 1 ? "item" : "items"}`} className={`liquid relative inline-flex items-center gap-2 rounded-full bg-pink font-semibold text-burgundy transition-colors hover:bg-burgundy hover:text-white ${compact ? "px-4 py-2.5" : "px-4 py-3"}`}><Icon name="bag" size={20} /><span className="text-[15px]">Bag</span><AnimatePresence mode="popLayout">{count > 0 && <motion.span key={count} initial={{ scale: 0 }} animate={{ scale: 1 }} className="grid h-5 min-w-5 place-items-center rounded-full bg-burgundy px-1.5 text-xs text-white">{count}</motion.span>}</AnimatePresence></Link>;
 }
-function Search() {
-  const router = useRouter(); const [q, setQ] = useState("");
-  const go = (e: FormEvent) => { e.preventDefault(); router.push(`/shop?q=${encodeURIComponent(q.trim())}`); };
-  return <form onSubmit={go} role="search" className="flex w-full items-center gap-3 rounded-full bg-petal px-5 py-3.5 text-burgundy focus-within:ring-2 focus-within:ring-raspberry"><Icon name="search" size={20} /><input value={q} onChange={(e) => setQ(e.target.value)} type="search" aria-label="Search products" placeholder="Search brands, shades or products" className="w-full bg-transparent text-ink outline-none placeholder:text-muted" /></form>;
-}
-
 /** Log in and Sign up; on phones a single person icon that opens the log in page. */
 function Account() {
   return (
@@ -45,15 +40,15 @@ export default function Header() {
   return (
     <>
       <a href="#main" className="sr-only z-[95] rounded-full bg-burgundy px-5 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
-      <header className="relative z-30 bg-white">
+      <header className="relative z-30 bg-white has-[[role=listbox]]:z-[60]">
         {!slim && <div className={`bg-pink text-sm text-burgundy ${mirror ? "max-lg:hidden" : ""}`}><div className="wrap flex justify-center py-2.5 md:justify-between"><p>100% authentic, imported beauty since 2014</p><p className="hidden md:block">Visit us in Banani, Dhanmondi, Uttara and Chittagong</p></div></div>}
         <div className="wrap flex items-center justify-between gap-6 py-4">
           {!slim && <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="grid size-11 place-items-center text-burgundy lg:hidden"><Icon name="menu" /></button>}
           <Link href="/" aria-label="Go Go Gorgeous home"><Image src="/img/logo_dark.webp" alt="Go Go Gorgeous" width={224} height={62} priority className="h-auto w-40 md:w-56" /></Link>
-          {!slim && <div className="hidden w-full max-w-[540px] lg:block"><Search /></div>}
+          {!slim && <div className="hidden w-full max-w-[540px] lg:block"><SearchBox /></div>}
           <div className="flex items-center gap-6">{!slim && <button type="button" data-whatsapp onClick={() => setChat(true)} className="hidden items-center gap-2 whitespace-nowrap text-[15px] font-semibold hover:text-raspberry lg:flex"><span className="text-[#0b6b5a]"><WhatsAppLogo size={20} /></span>WhatsApp</button>}{!slim && <Link href="/#stores" className="hidden items-center gap-2 text-[15px] font-semibold hover:text-raspberry xl:flex"><Icon name="pin" />Stores</Link>}<Account /><Magnetic><Bag /></Magnetic></div>
         </div>
-        {!slim && <>{!mirror && <div className="wrap pb-4 lg:hidden"><Search /></div>}<nav aria-label="Main" className="hidden border-y border-line lg:block"><ul className="wrap flex justify-between gap-3 py-3.5 text-[13px] font-semibold xl:gap-4 xl:text-[15px]">{nav.map(([l, h]) => <li key={l}><Link href={h} className={`relative whitespace-nowrap after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:origin-right after:scale-x-0 after:bg-raspberry after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 ${l.startsWith("Makeup b") ? "text-raspberry" : ""}`}>{l}</Link></li>)}</ul></nav></>}
+        {!slim && <>{!mirror && <div className="wrap pb-4 lg:hidden"><SearchBox /></div>}<nav aria-label="Main" className="hidden border-y border-line lg:block"><ul className="wrap flex justify-between gap-3 py-3.5 text-[13px] font-semibold xl:gap-4 xl:text-[15px]">{nav.map(([l, h]) => <li key={l}><Link href={h} className={`relative whitespace-nowrap after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:origin-right after:scale-x-0 after:bg-raspberry after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 ${l.startsWith("Makeup b") ? "text-raspberry" : ""}`}>{l}</Link></li>)}</ul></nav></>}
       </header>
       <AnimatePresence>{stuck && ready && !slim && (
         <motion.nav aria-label="Quick" className="glass fixed inset-x-0 top-4 z-40 mx-auto hidden w-fit items-center gap-8 rounded-full py-2 pl-6 pr-2 md:flex" initial={{ y: -90 }} animate={{ y: 0 }} exit={{ y: -90 }} transition={{ type: "spring", stiffness: 260, damping: 28 }}>
