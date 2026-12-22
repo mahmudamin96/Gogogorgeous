@@ -20,12 +20,12 @@ export default function BrandsMenu({ linkClass }: { linkClass: string }) {
   const keys = (e: KeyboardEvent) => { if (e.key === "Escape" && open) { setOpen(false); toggle.current?.focus(); } };
 
   return (
-    <li onPointerEnter={(e) => { if (e.pointerType === "mouse") soon(true, 90); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") soon(false, 180); }} onBlur={leave} onKeyDown={keys} className="flex items-center gap-0.5">
+    <li onPointerEnter={(e) => { if (e.pointerType === "mouse") soon(true, 90); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") soon(false, 180); }} onBlur={leave} onKeyDown={keys} className="-my-3.5 flex items-center gap-0.5 py-3.5">
       <Link href="/brands" onClick={() => { clearTimeout(timer.current); setOpen(false); }} className={linkClass}>Brands</Link>
       <button ref={toggle} type="button" aria-expanded={open} aria-controls="brands-menu" aria-label="Show all brands" onClick={() => { clearTimeout(timer.current); setOpen(!open); }} className="-my-1.5 grid size-7 place-items-center rounded-full hover:bg-petal"><span className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}><Icon name="down" size={14} /></span></button>
       <AnimatePresence>{open && (
-        <motion.div id="brands-menu" data-brands-menu initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.18 }} className="absolute inset-x-0 top-full z-50 border-b border-line bg-white shadow-[0_30px_50px_-30px_rgb(92_18_51/0.35)]">
-          <div className="wrap py-7">
+        <motion.div id="brands-menu" data-brands-menu initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.18 }} className="wrap absolute inset-x-0 top-full z-50 pt-2">
+          <div data-panel className="rounded-[28px] border border-line bg-white p-5 shadow-[0_24px_60px_-20px_rgb(92_18_51/0.35)] xl:p-6">
             <ul className="columns-4 gap-8 text-[15px] font-medium xl:columns-5">
               {allBrands.map((b) => (
                 <li key={b.slug} className="break-inside-avoid"><Link href={`/brands/${b.slug}`} aria-current={path === `/brands/${b.slug}` ? "page" : undefined} onClick={() => setOpen(false)} className="flex items-baseline justify-between gap-3 rounded-[12px] px-3 py-2 text-burgundy transition-colors hover:bg-petal aria-[current=page]:bg-blush">{b.name}{b.products.length > 0 && <span className="text-[13px] font-normal tabular-nums text-muted">{b.products.length}</span>}</Link></li>
