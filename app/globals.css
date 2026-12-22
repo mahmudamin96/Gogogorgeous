@@ -33,6 +33,11 @@ button, a, summary, [role="button"] { cursor: pointer; }
     inset 0 0 20px rgb(255 255 255 / 0.22), 0 0 0 0.5px rgb(92 18 51 / 0.1), 0 14px 38px -16px rgb(92 18 51 / 0.38);
 }
 .glass { background: linear-gradient(150deg, rgb(255 255 255 / 0.74), rgb(255 255 255 / 0.5) 50%, rgb(255 255 255 / 0.62)); }
+/* For panels full of small text: a stronger blur and more white, so names stay readable over photos. */
+.glass-panel {
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.84), rgb(255 255 255 / 0.7) 50%, rgb(255 255 255 / 0.78));
+  -webkit-backdrop-filter: blur(34px) saturate(1.8) brightness(1.06); backdrop-filter: blur(34px) saturate(1.8) brightness(1.06);
+}
 .glass-pink { background: linear-gradient(150deg, rgb(252 214 230 / 0.86), rgb(248 181 209 / 0.66) 50%, rgb(248 181 209 / 0.78)); }
 .glass-dark {
   background: linear-gradient(150deg, rgb(112 30 66 / 0.86), rgb(92 18 51 / 0.76) 50%, rgb(63 11 35 / 0.84));
@@ -48,7 +53,7 @@ button, a, summary, [role="button"] { cursor: pointer; }
 }
 /* Without blur the material would be see-through and hard to read, so make it solid enough instead. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass { background: rgb(255 255 255 / 0.94); } .glass-pink { background: rgb(248 181 209 / 0.97); } .glass-dark { background: rgb(92 18 51 / 0.97); }
+  .glass, .glass-panel { background: rgb(255 255 255 / 0.94); } .glass-pink { background: rgb(248 181 209 / 0.97); } .glass-dark { background: rgb(92 18 51 / 0.97); }
 }
 .noscroll { scrollbar-width: none; } .noscroll::-webkit-scrollbar { display: none; }
 }
