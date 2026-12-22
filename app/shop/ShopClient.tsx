@@ -51,7 +51,7 @@ export default function ShopClient() {
         <details ref={filters} open className="h-fit lg:sticky lg:top-28">
           <summary className="display mb-4 text-lg lg:hidden">Filters</summary>
           <fieldset className="border-b border-line pb-6"><legend className="display mb-3 text-lg">Brand</legend>
-            <div className="noscroll grid max-h-72 gap-2.5 overflow-y-auto" data-lenis-prevent>{brandList.map((b) => <label key={b} className="flex cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-burgundy" checked={picked.includes(b)} onChange={() => setPicked((x) => (x.includes(b) ? x.filter((y) => y !== b) : [...x, b]))} /><span className="grow">{b}</span><span className="text-sm text-muted">{pool.filter((p) => p.brand === b).length}</span></label>)}</div>
+            <div className="noscroll -m-2 grid max-h-[292px] gap-2.5 overflow-y-auto p-2" data-lenis-prevent>{brandList.map((b) => <label key={b} className="flex cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 shrink-0 accent-burgundy" checked={picked.includes(b)} onChange={() => setPicked((x) => (x.includes(b) ? x.filter((y) => y !== b) : [...x, b]))} /><span className="grow">{b}</span><span className="text-sm tabular-nums text-muted">{pool.filter((p) => p.brand === b).length}</span></label>)}</div>
           </fieldset>
           <div className="pt-6"><label htmlFor="max" className="display mb-3 block text-lg">Up to {money(max)}</label><input id="max" type="range" min={1000} max={12000} step={250} value={max} onChange={(e) => setMax(Number(e.target.value))} className="w-full accent-burgundy" /></div>
         </details>
