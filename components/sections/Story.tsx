@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import { Heading, Rise, Words } from "@/components/ui/Motion";
+import { brandHref } from "@/lib/brands";
 import { brands, EMAIL, faqs, stores } from "@/lib/data";
 import { gsap, prefersReduced } from "@/lib/gsap";
 
@@ -12,14 +13,14 @@ export function Brands() {
   const rows = [brands.slice(0, 9), brands.slice(9)];
   return (
     <section id="brands" className="my-10 overflow-hidden bg-blush py-14 md:py-16">
-      <div className="wrap"><Heading title="Brands you already love" link="Shop all" href="/shop" /></div>
+      <div className="wrap"><Heading title="Brands you already love" link="All brands" href="/brands" /></div>
       <div className="grid gap-3">
         {rows.map((r, i) => (
           <div key={i} className="marquee" style={i ? { animationDirection: "reverse" } : undefined}>
             {[0, 1, 2, 3].map((k) => (
               <ul key={k} aria-hidden={k > 0 || undefined} className="flex gap-3 pr-3">
                 {r.map((b) => (
-                  <li key={b}><Link tabIndex={k ? -1 : undefined} href={`/shop?q=${encodeURIComponent(b.replace(" Beauty", ""))}`} className="glass display block whitespace-nowrap rounded-full px-7 py-4 text-xl text-burgundy transition-colors duration-300 hover:bg-none hover:bg-burgundy hover:text-white md:text-2xl">{b}</Link></li>
+                  <li key={b}><Link tabIndex={k ? -1 : undefined} href={brandHref(b)} className="glass display block whitespace-nowrap rounded-full px-7 py-4 text-xl text-burgundy transition-colors duration-300 hover:bg-none hover:bg-burgundy hover:text-white md:text-2xl">{b}</Link></li>
                 ))}
               </ul>
             ))}

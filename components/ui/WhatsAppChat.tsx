@@ -2,6 +2,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { brandBySlug } from "@/lib/brands";
 import { byId, WHATSAPP } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import Icon from "./Icon";
@@ -9,6 +10,7 @@ import Icon from "./Icon";
 const number = WHATSAPP.replace(/\D/g, "");
 const link = (text: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 const onProduct = ["Is this in stock?", "Which shade would suit me?", "How soon can it be delivered?"];
+const onBrand = ["What do you have in stock?", "Can you order it for me?", "Which store has it?"];
 const starters = ["Help me find my foundation shade", "Is a product in stock?", "I’d like a wedding dala or makeup bouquet", "Where is my order?"];
 
 export function WhatsAppLogo({ size = 24 }: { size?: number }) {
@@ -31,7 +33,8 @@ export default function WhatsAppChat() {
 
   // On a product page, start the message with that product so the team knows what you mean.
   const product = path.startsWith("/product/") ? byId(decodeURIComponent(path.split("/")[2] ?? "")) : undefined;
-  const hello = product ? `Hi Go Go Gorgeous! I’m interested in the ${product.brand} ${product.name}.` : "Hi Go Go Gorgeous! ";
+  const brand = path.startsWith("/brands/") ? brandBySlug(path.split("/")[2] ?? "") : undefined;
+  const hello = product ? `Hi Go Go Gorgeous! I’m interested in the ${product.brand} ${product.name}.` : brand ? `Hi Go Go Gorgeous! I’m looking for something from ${brand.name}.` : "Hi Go Go Gorgeous! ";
   const close = () => { setOpen(false); (opener.current ?? [...document.querySelectorAll<HTMLElement>("[data-whatsapp]")].find((b) => b.offsetWidth > 0))?.focus(); };
 
   return (
@@ -52,8 +55,8 @@ export default function WhatsAppChat() {
           </header>
           <div className="space-y-3 p-4">
             <p className="w-fit max-w-[90%] rounded-[18px] rounded-tl-md bg-white px-4 py-3 leading-relaxed shadow-sm">Hi there! Ask us about shades, stock, delivery or gifts. Pick a topic or just say hello.</p>
-            <ul className="flex flex-wrap gap-2">{(product ? onProduct : starters).map((s) => (
-              <li key={s}><a href={link(`${hello}${product ? " " : ""}${s}`)} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="block rounded-full border border-[#0b6b5a]/35 bg-white/70 px-3.5 py-2 text-sm font-semibold text-[#0b5447] transition-colors hover:bg-[#0b6b5a] hover:text-white">{s}</a></li>
+            <ul className="flex flex-wrap gap-2">{(product ? onProduct : brand ? onBrand : starters).map((s) => (
+              <li key={s}><a href={link(`${hello}${product || brand ? " " : ""}${s}`)} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="block rounded-full border border-[#0b6b5a]/35 bg-white/70 px-3.5 py-2 text-sm font-semibold text-[#0b5447] transition-colors hover:bg-[#0b6b5a] hover:text-white">{s}</a></li>
             ))}</ul>
             <a href={link(hello)} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="liquid flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-[#0b6b5a] font-semibold text-white transition-colors hover:bg-[#08594a]"><WhatsAppLogo size={20} />Start chat on WhatsApp</a>
             <p className="text-center text-[13px] text-muted">Opens WhatsApp. Or call us on <a href={`tel:+${number}`} className="font-semibold text-raspberry underline-offset-2 hover:underline">{WHATSAPP}</a></p>

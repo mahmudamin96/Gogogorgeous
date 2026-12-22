@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { brandHref } from "@/lib/brands";
 import { money } from "@/lib/data";
 import { highlight, suggest } from "@/lib/search";
 import { useStore } from "@/lib/store";
@@ -30,7 +31,7 @@ export default function SearchBox() {
   // Keyboard order: products, then brands, then categories, then "see all".
   const options: Option[] = [
     ...s.products.map(({ product }) => ({ key: `p-${product.id}`, href: `/product/${product.id}` })),
-    ...s.brands.map((b) => ({ key: `b-${b.name}`, href: `/shop?q=${encodeURIComponent(b.name)}` })),
+    ...s.brands.map((b) => ({ key: `b-${b.name}`, href: brandHref(b.name) })),
     ...s.categories.map((c) => ({ key: `c-${c.name}`, href: `/shop?cat=${encodeURIComponent(c.name)}` })),
     s.total ? { key: "all", href: all } : { key: "chat", action: () => setChat(true) },
   ];

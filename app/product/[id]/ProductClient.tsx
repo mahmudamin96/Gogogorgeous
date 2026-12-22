@@ -7,6 +7,7 @@ import Icon, { type IconName } from "@/components/ui/Icon";
 import { btn, Heading, Rise } from "@/components/ui/Motion";
 import ProductCard from "@/components/ui/ProductCard";
 import Shades from "@/components/ui/Shades";
+import { brandHref } from "@/lib/brands";
 import { firstShade, money, type Product } from "@/lib/data";
 import { areaOf } from "@/lib/mirror/looks";
 import { useStore } from "@/lib/store";
@@ -36,7 +37,7 @@ export default function ProductClient({ product: p, related }: { product: Produc
           <Image src={p.img} alt={`${p.brand} ${p.name}`} fill priority sizes="(max-width: 1024px) 100vw, 740px" style={{ transformOrigin: origin }} className="object-contain p-[8%] mix-blend-multiply transition-transform duration-500 md:group-hover:scale-[1.7]" />
         </motion.div>
         <div>
-          <p className="font-semibold text-raspberry">{p.brand}</p>
+          <p className="font-semibold text-raspberry"><Link href={brandHref(p.brand)} className="underline-offset-4 hover:underline">{p.brand}</Link></p>
           <h1 className="mt-2 text-[38px] md:text-[48px]">{p.name}</h1>
           <p className="mt-4 text-2xl font-semibold tabular-nums">{money(p.price)}{p.was && <s className="ml-3 text-lg font-normal text-muted">{money(p.was)}</s>}</p>
           <p className="mt-5 max-w-[560px] text-lg leading-relaxed text-muted">{p.note}</p>
