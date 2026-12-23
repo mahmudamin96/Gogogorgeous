@@ -2,7 +2,7 @@
 @theme inline {
   --color-pink: #f8b5d1; --color-blush: #fcdce8; --color-petal: #fff1f6; --color-line: #f1dce5;
   --color-burgundy: #5c1233; --color-deep: #3f0b23; --color-ink: #2a0d1a; --color-muted: #76566a; --color-raspberry: #c2305f;
-  --font-display: var(--font-bricolage), var(--font-taka), sans-serif;
+  --font-display: "Canela", var(--font-newsreader), var(--font-taka), serif;
   --font-sans: var(--font-figtree), var(--font-taka), system-ui, sans-serif;
 }
 @layer base {
@@ -11,8 +11,8 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 body { font-family: var(--font-sans); overflow-x: clip; }
-h1, h2, h3, h4, .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.022em; text-wrap: balance; }
-h1, h2 { line-height: 1.06; }
+h1, h2, h3, h4, .display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.015em; text-wrap: balance; }
+h1, h2 { font-weight: 400; line-height: 1.06; }
 button, a, summary, [role="button"] { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--color-raspberry); outline-offset: 3px; border-radius: 8px; }
 ::selection { background: var(--color-pink); color: var(--color-burgundy); }

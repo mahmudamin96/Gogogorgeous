@@ -29,7 +29,7 @@ export default function Hero() {
         </div>
         <div className="relative z-10 flex flex-col justify-between gap-9 p-6 pb-8 md:h-full md:max-w-[470px] md:p-12 lg:p-14">
           <div>
-            <Words as="h1" play={ready} delay={0.15} text="Beauty without compromise" className="text-[46px] text-burgundy md:text-[58px] lg:text-[68px]" />
+            <Words as="h1" play={ready} delay={0.15} text="Beauty without compromise" className="max-w-[5.8em] text-[46px] text-burgundy md:text-[58px] lg:text-[68px]" />
             <motion.p className="mt-5 max-w-[400px] text-base leading-relaxed md:text-lg" initial={false} animate={show} transition={{ duration: 0.8, delay: ready ? 0.55 : 0 }}>
               From drugstore favourites to luxury brands. Every product is genuine and imported, with nothing we wouldn’t use ourselves.
             </motion.p>

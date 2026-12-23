@@ -47,7 +47,7 @@ export default function Footer() {
     <footer ref={root} id="contact" className="bg-deep text-white">
       <div className="wrap pb-28 pt-16 md:pb-24 md:pt-24">
         <div className="mb-16 flex flex-col items-start justify-between gap-8 md:mb-24 lg:flex-row lg:items-end">
-          <Words text="Go on, go gorgeous." className="max-w-[900px] text-[clamp(52px,9vw,128px)] leading-[0.98] text-pink" />
+          <Words text={"Go on, go\u00a0gorgeous."} className="max-w-[900px] text-[clamp(52px,9vw,128px)] leading-[0.98] text-pink" />
           <Magnetic><button type="button" onClick={copy} data-cursor="Copy" className="glass-dark rounded-full px-7 py-4 text-left font-semibold text-pink transition-colors hover:bg-none hover:bg-pink hover:text-burgundy">{EMAIL}</button></Magnetic>
         </div>
         <div className="grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-14">

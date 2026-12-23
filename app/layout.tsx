@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Figtree, Noto_Sans_Bengali } from "next/font/google";
+import { Figtree, Newsreader, Noto_Sans_Bengali } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store";
@@ -11,7 +11,8 @@ import WhatsAppChat from "@/components/ui/WhatsAppChat";
 import Header from "@/components/ui/Header";
 import Footer from "@/components/sections/Footer";
 
-const display = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], variable: "--font-bricolage", display: "swap" });
+// Stands in for Canela, a paid font: once its licensed web files are here, load them with next/font/local instead.
+const display = Newsreader({ subsets: ["latin", "latin-ext"], axes: ["opsz"], variable: "--font-newsreader", display: "swap" });
 const sans = Figtree({ subsets: ["latin", "latin-ext"], variable: "--font-figtree", display: "swap" });
 const taka = Noto_Sans_Bengali({ subsets: ["bengali"], weight: ["400", "600"], variable: "--font-taka", display: "swap" });
 
