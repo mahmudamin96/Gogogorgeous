@@ -1,0 +1,13 @@
+import { pick } from "./data";
+
+/** Skin concerns on the home page and in the guide. Products are matched by what each one is made for or its named ingredients. */
+export const concerns = [
+  { slug: "acne-prone-skin", name: "Acne-prone skin", img: "/img/skin-acne.webp", text: "Breakouts and clogged pores. Cleanse gently twice a day and avoid scrubbing, then keep the rest of your routine light.", look: "Niacinamide, zinc, centella", ids: ["skin1004-foam", "ordinary-niacinamide", "cetaphil-cleanser"] },
+  { slug: "dark-spots", name: "Dark spots", img: "/img/skin-dark-spots.webp", text: "Marks left behind by breakouts or the sun. Daily sunscreen matters most here, because sunlight makes spots darker.", look: "Niacinamide, daily sunscreen", ids: ["ordinary-niacinamide", "medicube-toner", "imfrom-rice-sunscreen"] },
+  { slug: "dry-skin", name: "Dry skin", img: "/img/skin-dry.webp", text: "Tight, flaky or rough skin. Moisturize while your skin is still slightly damp, and add a richer layer at night.", look: "Peptides, collagen, overnight masks", ids: ["inkey-peptide", "medicube-night-mask", "medicube-lip-mask"] },
+  { slug: "sensitive-skin", name: "Sensitive skin", img: "/img/skin-sensitive.webp", text: "Skin that stings or turns red easily. Keep your routine short, add one product at a time, and patch test each one first.", look: "Centella, simple moisturizers", ids: ["skin1004-foam", "inkey-peptide"] },
+  { slug: "oil-control", name: "Oil control", img: "/img/skin-oil.webp", text: "Shine that comes back through the day. Use a cleanser made for oily skin, and don’t skip moisturizer.", look: "Niacinamide, zinc, foaming cleansers", ids: ["cetaphil-cleanser", "ordinary-niacinamide", "skin1004-foam"] },
+  { slug: "skin-barrier", name: "Skin barrier", img: "/img/skin-barrier.webp", text: "Skin that feels raw or irritated after too many strong products. Go back to basics: cleanse, moisturize and protect.", look: "Niacinamide, peptides", ids: ["inkey-peptide", "medicube-toner", "medicube-night-mask"] },
+  { slug: "dull-skin", name: "Dull skin", img: "/img/skin-dull.webp", text: "Skin that looks tired or flat. Regular hydration helps it look fresher, and sunscreen protects it by day.", look: "Milky toners, rice extract, overnight masks", ids: ["medicube-toner", "medicube-night-mask", "imfrom-rice-sunscreen"] },
+  { slug: "uneven-tone", name: "Uneven tone", img: "/img/skin-uneven.webp", text: "Patches that are lighter or darker than the skin around them. Protect your skin every day and give new products a few weeks.", look: "Niacinamide, daily sunscreen", ids: ["ordinary-niacinamide", "medicube-toner", "imfrom-rice-sunscreen"] },
+].map(({ ids, ...c }) => ({ ...c, products: pick(...ids) }));
